@@ -28,7 +28,7 @@ os:
   username: '${OS_USER:-admin}'
   password: '${OPENSEARCH_PASSWORD:-infini_rag_flow_OS_01}'
 infinity:
-  uri: '${INFINITY_HOST:-infinity}:23817'
+  uri: '${INFINITY_HOST:-infinity}:23820'
   postgres_port: 5432
   db_name: 'default_db'
 oceanbase:
@@ -53,10 +53,17 @@ redis:
   password: '${REDIS_PASSWORD:-infini_rag_flow}'
   host: '${REDIS_HOST:-redis}:6379'
 user_default_llm:
+  factory: 'openai'
+  api_key: ''
+  base_url: 'http://nimbus.chpc.utah.edu:44142/v1'
+# base_url: 'http://nimbus.chpc.utah.edu:8004/v1'
   default_models:
+    chat_model:
+      name: 'Qwen3-Coder-Next:latest'
+#      name: 'chpc-assistant'
+      factory: 'openai'
     embedding_model:
-      api_key: 'xxx'
-      base_url: 'http://${TEI_HOST}:80'
+      name: 'bge-m3'
 # postgres:
 #   name: '${POSTGRES_DBNAME:-rag_flow}'
 #   user: '${POSTGRES_USER:-rag_flow}'

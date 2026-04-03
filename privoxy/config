@@ -22,14 +22,10 @@ debug 1024
 # Use "forward-socks5t" (the trailing t forces hostname resolution through SOCKS).
 # The trailing dot is required by privoxy syntax.
 
-## Forward all requests to SOCKS
-forward-socks5t   /   host.docker.internal:4567 .
-
-## below not working (Drew, 03/12/2026), request on nimbus bypasses socks, not sure why
-## Only route remote LLM API port through SOCKS
-## forward-socks5t   nimbus.chpc.utah.edu   host.docker.internal:4567 .
-
 ## Everything else direct
-## forward   /   .
+forward   /   .
+
+## Route only Nimbus through SOCKS (must come after catch-all direct rule)
+forward-socks5t   .nimbus.chpc.utah.edu   host.docker.internal:4567 .
 
 # End of file

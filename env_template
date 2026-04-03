@@ -1,0 +1,51 @@
+# Database (MySQL)
+# Root password for MySQL admin account (password string). Change for any shared environment.
+MYSQL_ROOT_PASSWORD=ragflow_root_pw
+# Application MySQL username (string). Usually kept stable for local dev.
+MYSQL_USER=ragflow
+# Application MySQL password (password string). Change for any shared environment.
+MYSQL_PASSWORD=ragflow_pw
+# MySQL database name used by RagFlow (database identifier).
+MYSQL_DBNAME=rag_flow
+
+# Cache (Redis)
+# Redis AUTH password (password string) used by RagFlow.
+REDIS_PASSWORD=ragflow_redis_pw
+
+# Object Storage (MinIO)
+# MinIO access key / username (string).
+MINIO_USER=ragflow
+# MinIO secret key / password (password string).
+MINIO_PASSWORD=ragflow_minio_pw
+# MinIO service hostname on the Docker network (host).
+MINIO_HOST=minio
+
+# Vector/Index Service (Infinity)
+# Infinity service hostname on the Docker network (host).
+INFINITY_HOST=infinity
+
+# RagFlow Bind + Ports
+# Host interface RagFlow binds to (IP/host). 0.0.0.0 exposes inside container network.
+RAGFLOW_HOST=0.0.0.0
+# Web UI HTTP port mapping target (port number).
+SVR_WEB_HTTP_PORT=8080
+# RagFlow API server port (port number).
+SVR_HTTP_PORT=9380
+# RagFlow admin server port (port number).
+ADMIN_SVR_HTTP_PORT=9381
+
+# Image Versions
+# Infinity image tag/version (image tag). Update to pin/upgrade runtime.
+INFINITY_IMAGE=v0.6.6
+# RagFlow image reference (repository:tag). Update for version upgrades.
+RAGFLOW_IMAGE=infiniflow/ragflow:v0.24.0
+
+# Document Engine / Elasticsearch
+# Document engine backend selector (e.g., elasticsearch).
+DOC_ENGINE=elasticsearch
+# Elasticsearch stack version used by compose services (version string).
+STACK_VERSION=8.11.3
+# Host port mapped to Elasticsearch service (port number).
+ES_PORT=1200
+# Elasticsearch built-in user password (password string).
+ELASTIC_PASSWORD=infini_rag_flow

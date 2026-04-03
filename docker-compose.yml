@@ -47,6 +47,23 @@ services:
     networks:
       - ragflow
 
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION:-8.11.3}
+    container_name: es01
+    hostname: es01
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:-infini_rag_flow}
+    volumes:
+      - esdata01:/usr/share/elasticsearch/data
+    ports:
+      - ${ES_PORT:-1200}:9200
+    networks:
+      - ragflow
+
   minio:
     image: quay.io/minio/minio:latest
     container_name: ragflow-minio
@@ -88,16 +105,28 @@ services:
         condition: service_started
       privoxy:
         condition: service_started
+      es01:
+        condition: service_started
     env_file:
       - .env
     environment:
+      PYTHONUNBUFFERED: "1"
+      LOG_LEVELS: "root=DEBUG,peewee=WARNING,pdfminer=WARNING"
+      PYTHONLOGLEVEL: "DEBUG"
+      COLOREDLOGS_LOG_LEVEL: "DEBUG"
+      LOG_LEVEL: "DEBUG"
+      RAGFLOW_LOG_LEVEL: "DEBUG"
       HTTP_PROXY: http://privoxy:8118
       HTTPS_PROXY: http://privoxy:8118
-      NO_PROXY: localhost,127.0.0.1,mysql,redis,minio,infinity,privoxy,::1,host.docker.internal,172.17.0.1
+      ## for curl/wget/libcurl-based apps
+      ALL_PROXY: http://privoxy:8118
+      NO_PROXY: localhost,127.0.0.1,mysql,redis,minio,infinity,privoxy,es01,::1,host.docker.internal,172.17.0.1
     volumes:
       - ragflow_logs:/ragflow/logs
       - ./service_conf.yaml.template:/ragflow/conf/service_conf.yaml.template:ro
       - ./entrypoint.sh:/ragflow/entrypoint.sh:ro
+      - ./docker/nginx/ragflow.conf:/etc/nginx/conf.d/ragflow.conf:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "${SVR_WEB_HTTP_PORT:-80}:80"
       - "${SVR_HTTP_PORT:-9380}:9380"
@@ -113,6 +142,7 @@ volumes:
   minio_data:
   infinity_data:
   ragflow_logs:
+  esdata01:
 
 networks:
   ragflow:
