@@ -63,7 +63,7 @@ user_default_llm:
 #      name: 'chpc-assistant'
       factory: 'openai'
     embedding_model:
-      name: 'bge-m3'
+      name: 'qwen3-embedding:0.6b'
 # postgres:
 #   name: '${POSTGRES_DBNAME:-rag_flow}'
 #   user: '${POSTGRES_USER:-rag_flow}'

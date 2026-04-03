@@ -91,6 +91,23 @@ docker compose down --volumes --remove-orphans --rmi all
 
 ## Troubleshooting
 
+### Files/Folders visible in Incognito but not normal browser
+
+Symptom:
+- Files and folders exist (uploads/creates succeed), but the Files page appears empty in your normal browser profile.
+- The same account/data works in an Incognito window.
+
+Cause:
+- Stale browser-side app state/cache for `localhost:8080`.
+
+Fix (Chrome):
+1. Open `http://localhost:8080` in your normal browser window.
+2. Open DevTools (`F12`) and go to `Application`.
+3. In `Storage`, click `Clear site data` for `http://localhost:8080`.
+4. In `Service Workers`, click `Unregister` (if present).
+5. In `Local Storage` for `http://localhost:8080`, remove remaining keys.
+6. Hard refresh (`Cmd+Shift+R` on macOS / `Ctrl+Shift+R` on Windows/Linux).
+
 ### 405 errors from nginx on API calls
 
 Symptom:
